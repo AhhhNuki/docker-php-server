@@ -9,6 +9,7 @@ services:
     volumes:
       - ./:/var/www/html
       - ./httpd.conf:/etc/apache2/conf-available/custom.conf
+      - ./php.ini:/usr/local/etc/php/php.ini
     ports:
       - "8080:80"
     extra_hosts:
@@ -39,6 +40,7 @@ services:
     environment:
       PMA_HOST: db
       PMA_ABSOLUTE_URI: http://localhost:8081
+      UPLOAD_LIMIT: 300M
     ports:
       - "8081:80"
 
