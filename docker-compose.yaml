@@ -18,7 +18,7 @@ services:
       bash -c "a2enmod rewrite && a2enconf custom && apache2-foreground"
 
   db:
-    image: mysql:5.7
+    image: mysql:8.0
     container_name: my_db
     restart: always
     environment:
@@ -29,10 +29,11 @@ services:
     volumes:
       - db_data:/var/lib/mysql
       # - ./my.cnf:/etc/mysql/conf.d/my.cnf
-    command: --sql-mode="STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION"
+    command: --sql-mode="STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION"
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
+    platform: linux/amd64
     container_name: my_phpmyadmin
     depends_on:
       - db
